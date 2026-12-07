@@ -435,7 +435,7 @@ APK beta metadata: `versionName=1.1.0-beta`, `versionCode=14`.
 
 ## Beta 1.2 APK и GitHub Release
 
-Официальный загружаемый выпуск: [Server Tycoon Beta 1.2](https://github.com/Vanc67/Atari2600emulator-typescript/releases/tag/server-tycoon-beta-1.2). APK и файл SHA-256 находятся в приложениях релиза.
+Официальный выпуск Beta 1.2: [страница GitHub Release](https://github.com/Vanc67/Atari2600emulator-typescript/releases/tag/server-tycoon-beta-1.2). В описании релиза размещены прямые ссылки на подписанный APK и SHA-256.
 
 - Версия `1.2.0-beta`, versionCode `15`; размер APK **3,396,959 bytes**, SHA-256 `f2f3e0dae768b8c15f50d5c751c2a4485b4b4e7895d0b176fc7ec9b07804bba5`;
 - Подпись v1/v2/v3, прежний signing certificate; package `ru.vanc67.servertycoon`, minSdk 23 / targetSdk 35;
