@@ -2,7 +2,8 @@
 'use strict';
 const assert = require('node:assert/strict');
 global.window = global;
-for (const name of ['icons','brands','pc-branding','data','expansion','mega','pc-data','pc-architect-data','pc-laptop-data','os-world-data','pc-realism-data','audio','long-lofi','pc-sound','pc-world-sound','game','systems','lab','server-sound','timeline','deep-lab','market-search','avito-years','pc-workshop','pc-architect','pc-laptop','pc-parts-market','pc-plus','os-world','pc-realism','debug','cheats']) require(`../www/js/${name}.js`);
+global.addEventListener = () => {};
+for (const name of ['icons','brands','pc-branding','data','expansion','mega','pc-data','pc-architect-data','pc-laptop-data','os-world-data','pc-realism-data','audio','long-lofi','pc-sound','pc-world-sound','game','systems','lab','server-sound','timeline','deep-lab','market-search','avito-years','pc-workshop','pc-architect','pc-laptop','pc-parts-market','pc-plus','os-world','pc-realism','debug','cheats','home-life']) require(`../www/js/${name}.js`);
 const Game = global.ServerTycoonGame; let passed = 0;
 function test(name,fn) { fn(); passed += 1; console.log(`✓ ${name}`); }
 function fresh(year = 2026) { const game = new Game(false); game.startPCCampaign(); game.state.pc.year = year; game.state.pc.money = 1e9; game.events.length = 0; return game; }
@@ -120,6 +121,9 @@ test('Prebuilt upgrades/tuning/setup сериализуются без поте�
 });
 test('Legacy installPCOS остаётся мгновенным совместимым API', () => {
   const game = fresh(); const machine = addPC(game,2007,null); assert.equal(game.installPCOS(machine.id,'pc-winxp'),true); assert.equal(machine.os,'pc-winxp'); assert.equal(machine.osInstall,undefined);
+});
+test('Beta 1.1 Home Life adds a persistent room, weather cheats and decor without changing campaign state', () => {
+  const game = fresh(); assert.deepEqual(game.state.homeLife.season,'winter'); assert.deepEqual(game.state.homeLife.weather,'snow'); assert.equal(game.state.homeLife.decor.cat,true); assert.equal(game.state.settings.homeSceneEnabled,true); const day=game.state.pc.day; game.state.homeLife.season='summer'; game.state.homeLife.weather='rain'; game.state.homeLife.decor.cat=false; game.state.homeLife.interactions.tea=3; game.state=JSON.parse(JSON.stringify(game.state)); game.normalize(); assert.equal(game.state.homeLife.season,'summer'); assert.equal(game.state.homeLife.weather,'rain'); assert.equal(game.state.homeLife.decor.cat,false); assert.equal(game.state.homeLife.interactions.tea,3); assert.equal(game.state.pc.day,day); assert.ok(game.state.pc.computers.length>=0); assert.equal(game.state.settings.homeSceneEnabled,true);
 });
 test('Музыка громче: default 0.58, output gain ×1.25, mute сохранён', () => {
   const game = fresh(); const audio = new TycoonAudio(game); assert.equal(audio.settings().volume,.58); assert.equal(audio.outputVolume(),.725); audio.setVolume(0); assert.equal(audio.outputVolume(),0); audio.setVolume(1); assert.equal(audio.outputVolume(),1);
