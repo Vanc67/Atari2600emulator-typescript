@@ -1,4 +1,4 @@
-# Server Tycoon 8.4 + Beta 1.1 — Real Hardware, Mobile Avito, OS Setup & Home Life
+# Server Tycoon 8.4 + Beta 1.2 — Real Hardware, Mobile Avito, OS Setup & Home Life
 
 Мобильная offline-игра «Сисадмин: Песочница». Готовый установочный пакет: **`ServerTycoon.apk`**.
 
@@ -418,10 +418,25 @@ node tests/pc-realism.test.cjs
 APK beta metadata: `versionName=1.1.0-beta`, `versionCode=14`.
 
 
-## Beta 1.1 APK download
+## Beta 1.1 APK download (архивный выпуск)
 
 - Package: `ru.vanc67.servertycoon`; Android version **1.1.0-beta**, versionCode **14**;
 - APK size: **3,396,959 bytes**; SHA-256: `4b00ba1c6a14702db6dc1113ab402baa3dd2ddd4a038e8565086786d156b686b`;
 - Offline package: no INTERNET permission; certificate is unchanged from the earlier signed builds; APK signature schemes v1/v2/v3 verified;
 - Web bundle: **69/69** resources are byte-identical to `www/` (76 ZIP entries, CRC verified);
-- The ready-to-install artifact in this repository is [`ServerTycoon.apk`](ServerTycoon.apk); checksum: [`ServerTycoon.apk.sha256`](ServerTycoon.apk.sha256).
+- Архивные файлы Beta 1.1: [APK](https://github.com/Vanc67/Atari2600emulator-typescript/raw/f4ad5f95f579b7c65f87bd9880904e649997f506/server-tycoon/ServerTycoon.apk) и [SHA-256](https://github.com/Vanc67/Atari2600emulator-typescript/raw/f4ad5f95f579b7c65f87bd9880904e649997f506/server-tycoon/ServerTycoon.apk.sha256).
+
+## Beta 1.2 · ежедневные ритуалы и обжитая комната
+
+- В комнате появились повторяемые ежедневные дела: налить чай, погладить кота, проверить настоящий компьютер и посмотреть во двор. У каждой кампании свой день; отмеченные дела переживают перезапуск и дают жетоны уюта, а полный набор — дневной бонус;
+- за жетоны открываются пять постоянных украшений комнаты: плотные шторы, настольная лампа, космический постер, лежанка коту и мягкая подсветка. Украшения видны в самой сцене и не списывают игровые деньги;
+- новый журнал запоминает последние домашние моменты; день/вечер/ночь меняют цвет неба и свет во дворе, сезоны и погода работают вместе;
+- Beta 1.1 и все прежние кампании/системы остаются доступными; новый слой добавлен к сохранению обратно совместимо.
+
+## Beta 1.2 APK и GitHub Release
+
+Официальный загружаемый выпуск: [Server Tycoon Beta 1.2](https://github.com/Vanc67/Atari2600emulator-typescript/releases/tag/server-tycoon-beta-1.2). APK и файл SHA-256 находятся в приложениях релиза.
+
+- Версия `1.2.0-beta`, versionCode `15`; размер APK **3,396,959 bytes**, SHA-256 `f2f3e0dae768b8c15f50d5c751c2a4485b4b4e7895d0b176fc7ec9b07804bba5`;
+- Подпись v1/v2/v3, прежний signing certificate; package `ru.vanc67.servertycoon`, minSdk 23 / targetSdk 35;
+- Интернет-разрешение отсутствует; **69/69** web resources совпадают байт-в-байт, ZIP CRC проверен.
